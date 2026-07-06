@@ -13,22 +13,44 @@ function addBookToLibrary(title,author,pages,status){
     myLibrary.push(new Book(title,author,pages,status));
 }
 
-function display(){
+function display(ind){
     const display = document.querySelector(".display");
 
-    for(let i = 0; i < myLibrary.length; i++){
-        const book = myLibrary[i];
+    for(ind; ind < myLibrary.length; ind++){
+        const book = myLibrary[ind];
         
         // Create new div with unique id but same class
         const bookCard = document.createElement("div");
         bookCard.classList.add("book");
         bookCard.id = book.id;
-
+        
         // Content to display in div
         bookCard.textContent = `\nTitle : ${book.title}
         Author : ${book.author}
-        Pages : ${book.pages}
-        Status : ${book.status}`
+        Pages : ${book.pages}` 
+
+        const status = document.createElement("p");
+        status.textContent = `Status: ${book.status}`;
+        
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove";
+
+        removeBtn.addEventListener('click', () => {
+            bookCard.remove();
+        });
+
+        const toggle = document.createElement("button");
+        toggle.textContent = "Toggle Status";
+        toggle.addEventListener('click', () => {
+            if (book.status === "Read") book.status = "Not Read";
+            else book.status = "Read";
+            
+            status.textContent = `Status: ${book.status}`;
+        })
+
+        bookCard.append(status);
+        bookCard.appendChild(removeBtn);
+        bookCard.append(toggle);
         
         // add in display class
         display.appendChild(bookCard);
@@ -37,4 +59,34 @@ function display(){
 
 addBookToLibrary("Monster","Urasawa",155,"Read");
 addBookToLibrary("Death Note", "Ohba", 74, "Not Read");
-display();
+display(0);
+
+const addBtn = document.querySelector(".new");
+const dialog = document.querySelector("dialog");
+
+addBtn.addEventListener('click', (event) => {
+    dialog.showModal();
+});
+
+const form = document.querySelector("form");
+
+form.addEventListener('submit', (event) => {
+
+    event.preventDefault();
+
+    const formData = new FormData(form);
+
+    const name = formData.get('book-name');
+    const author = formData.get('author-name');
+    const pages = formData.get('pages');
+    const status = formData.get('status');
+
+    const libLen = myLibrary.length;
+
+    addBookToLibrary(name,author,pages,status);
+    display(libLen);
+
+    form.reset();
+
+    dialog.close();
+});

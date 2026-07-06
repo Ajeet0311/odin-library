@@ -8,8 +8,32 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <div class = "display" style="white-space: pre-line;">
-
+    <div class = "header">
+        <p>Odin Library</p>
+        <button class = "new">Add Book</button>
     </div>
+
+    <div class = "display" style="white-space: pre-line;"></div>
+    
+    <dialog>
+        <form method = "dialog">
+            <label for="book-name">Name: </label><br>
+            <input type="text" name = "book-name" required>
+
+            <label for="author-name">Author: </label><br>
+            <input type="text" name="author-name" required>
+
+            <label for="pages">Pages: </label><br>
+            <input type="number" name="pages" required>
+
+            <label for="status">Status: </label><br>
+            <select name="status">
+                <option value="Read">Read</option>
+                <option value="Not Read">Not Read</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+    </dialog>
 </body>
 </html>
