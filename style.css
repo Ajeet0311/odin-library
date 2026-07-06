@@ -24,3 +24,35 @@ body{
     border-radius: 24px;
     border-width: 4px;
 }
+
+.display{
+    background-color: lightgoldenrodyellow;
+    padding: 40px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.book{
+    background-color: rgb(212 249 249);
+    margin: 20px;
+    padding: 5px 25px;
+    font-size: 1.5rem;
+    border: 2px solid black;
+    min-width: 300px;
+}
+
+.book p{
+    margin-top: 0;
+}
+
+button{
+    font-size: 1.25rem;
+    border-radius: 8px;
+    background-color: beige;
+    color: red;
+}
+
+.book-options{
+    display: flex;
+    justify-content: space-around;
+}

@@ -31,13 +31,16 @@ function display(ind){
 
         const status = document.createElement("p");
         status.textContent = `Status: ${book.status}`;
+
+        const buttons = document.createElement("div");
+        buttons.classList.add("book-options");
         
         const removeBtn = document.createElement("button");
         removeBtn.textContent = "Remove";
-
         removeBtn.addEventListener('click', () => {
             bookCard.remove();
         });
+        buttons.appendChild(removeBtn);
 
         const toggle = document.createElement("button");
         toggle.textContent = "Toggle Status";
@@ -47,10 +50,10 @@ function display(ind){
             
             status.textContent = `Status: ${book.status}`;
         })
+        buttons.appendChild(toggle);
 
-        bookCard.append(status);
-        bookCard.appendChild(removeBtn);
-        bookCard.append(toggle);
+        bookCard.appendChild(status);
+        bookCard.appendChild(buttons);
         
         // add in display class
         display.appendChild(bookCard);
