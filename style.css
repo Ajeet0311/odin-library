@@ -30,6 +30,8 @@ body{
     padding: 40px;
     display: flex;
     justify-content: space-around;
+    flex-wrap: wrap;
+    min-height: 100dvh;
 }
 
 .book{
@@ -39,6 +41,7 @@ body{
     font-size: 1.5rem;
     border: 2px solid black;
     min-width: 300px;
+    height: fit-content;
 }
 
 .book p{
@@ -55,4 +58,18 @@ button{
 .book-options{
     display: flex;
     justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+dialog{
+    background-color: rgb(228 153 228);
+    font-size: 1.5rem;
+}
+
+input, select{
+    font-size: 1.5rem;
+}
+
+dialog button{
+    margin: 20px 40% 0px 38%;
 }

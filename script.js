@@ -60,8 +60,9 @@ function display(ind){
     }
 }
 
-addBookToLibrary("Monster","Urasawa",155,"Read");
-addBookToLibrary("Death Note", "Ohba", 74, "Not Read");
+addBookToLibrary("Can't Hurt Me","David Goggins",328,"Read");
+addBookToLibrary("Naruto","Masashi Kishimoto",14000,"Read");
+addBookToLibrary("Death Note","Tsugumi Ohba", 2400, "Read");
 display(0);
 
 const addBtn = document.querySelector(".new");
